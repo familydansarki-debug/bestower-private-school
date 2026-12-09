@@ -1,0 +1,6 @@
+{
+  "name": "ScholarDesk",
+  "description": "Student study workspace and computer-based testing simulator with active recall flashcards, concept notes, timed CBT exams, and score analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

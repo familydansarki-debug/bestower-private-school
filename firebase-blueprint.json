@@ -1,0 +1,499 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public directory profile for a signed-in BESTOWER PRIVATE SCHOOL member.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name from Google profile."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record containing the user's verified email address.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "User email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of record creation."
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "TeacherRole": {
+      "title": "TeacherRole",
+      "description": "Trusted teacher role grant assigned by the school admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Teacher Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Teacher display name."
+        },
+        "assignedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID who granted teacher access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of role assignment."
+        }
+      },
+      "required": ["uid", "displayName", "assignedBy", "createdAt"]
+    },
+    "SchoolQuestion": {
+      "title": "SchoolQuestion",
+      "description": "Teacher-authored CBT question stored in the school question bank.",
+      "type": "object",
+      "properties": {
+        "subjectId": {
+          "type": "string",
+          "enum": ["mathematics", "physics", "chemistry", "biology", "computer-science", "english"],
+          "description": "Curriculum subject identifier."
+        },
+        "academicSection": {
+          "type": "string",
+          "enum": ["nursery", "primary", "secondary"],
+          "description": "Optional academic section (Nursery, Primary, or Secondary)."
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Topic name within the subject."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Foundational", "Intermediate", "Exam Level"],
+          "description": "Question difficulty tier."
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Full CBT question stem."
+        },
+        "options": {
+          "type": "array",
+          "description": "Exactly four answer options."
+        },
+        "correctIndex": {
+          "type": "integer",
+          "description": "Zero-based index (0 to 3) of the correct option."
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Step-by-step answer explanation."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the question is visible to students."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Teacher UID who created the question."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the authoring teacher."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "subjectId",
+        "topic",
+        "difficulty",
+        "prompt",
+        "options",
+        "correctIndex",
+        "explanation",
+        "isPublished",
+        "authorId",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssignedExam": {
+      "title": "AssignedExam",
+      "description": "A teacher-published CBT assessment assigned to BESTOWER PRIVATE SCHOOL students.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Assessment title."
+        },
+        "academicSection": {
+          "type": "string",
+          "enum": ["nursery", "primary", "secondary"],
+          "description": "Optional academic section (Nursery, Primary, or Secondary)."
+        },
+        "subjectIds": {
+          "type": "array",
+          "description": "Included curriculum subject IDs (1 to 6)."
+        },
+        "questionIds": {
+          "type": "array",
+          "description": "Ordered list of question IDs in the assessment (up to 100)."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Time limit in minutes (5 to 180)."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["exam", "practice"],
+          "description": "Assessment mode."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether students can see and sit this exam."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Teacher UID who published the exam."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the publishing teacher."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "subjectIds",
+        "questionIds",
+        "durationMinutes",
+        "mode",
+        "isPublished",
+        "authorId",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CBTAttempt": {
+      "title": "CBTAttempt",
+      "description": "Immutable graded CBT attempt submitted by a student.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Student Firebase Auth UID."
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Student display name."
+        },
+        "assignedExamId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional assigned exam ID if taken from a teacher assignment."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Exam session title."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["exam", "practice"],
+          "description": "Exam mode."
+        },
+        "subjectIds": {
+          "type": "array",
+          "description": "Subject IDs covered in the sitting."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Elapsed seconds spent in the exam."
+        },
+        "allocatedSeconds": {
+          "type": "integer",
+          "description": "Total time allocated in seconds."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total questions in the sitting."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of correct answers."
+        },
+        "incorrectCount": {
+          "type": "integer",
+          "description": "Number of incorrect answers."
+        },
+        "unansweredCount": {
+          "type": "integer",
+          "description": "Number of skipped answers."
+        },
+        "scorePercent": {
+          "type": "integer",
+          "description": "Percentage score from 0 to 100."
+        },
+        "results": {
+          "type": "array",
+          "description": "Graded per-question answer breakdown."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of exam submission."
+        }
+      },
+      "required": [
+        "studentId",
+        "studentName",
+        "title",
+        "mode",
+        "subjectIds",
+        "durationSeconds",
+        "allocatedSeconds",
+        "totalQuestions",
+        "correctCount",
+        "incorrectCount",
+        "unansweredCount",
+        "scorePercent",
+        "results",
+        "completedAt"
+      ]
+    },
+    "StudentProgress": {
+      "title": "StudentProgress",
+      "description": "Personal study progress state owned by a student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID."
+        },
+        "masteredCardIds": {
+          "type": "array",
+          "description": "IDs of mastered flashcards (bounded)."
+        },
+        "learningCardIds": {
+          "type": "array",
+          "description": "IDs of flashcards marked needs review (bounded)."
+        },
+        "completedTopics": {
+          "type": "array",
+          "description": "IDs of reviewed study guides."
+        },
+        "studyMinutes": {
+          "type": "integer",
+          "description": "Total logged study minutes."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["uid", "masteredCardIds", "learningCardIds", "completedTopics", "studyMinutes", "updatedAt"]
+    },
+    "TopicNote": {
+      "title": "TopicNote",
+      "description": "Personal study note attached to a curriculum topic.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner student UID."
+        },
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Curriculum topic ID."
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Note body text."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of note save."
+        }
+      },
+      "required": ["ownerId", "topicId", "content", "updatedAt"]
+    },
+    "CustomFlashcard": {
+      "title": "CustomFlashcard",
+      "description": "Student-created or mistake-review flashcard stored in personal progress.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner student UID."
+        },
+        "subjectId": {
+          "type": "string",
+          "enum": ["mathematics", "physics", "chemistry", "biology", "computer-science", "english"],
+          "description": "Curriculum subject ID."
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Topic label."
+        },
+        "front": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Flashcard prompt."
+        },
+        "back": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Flashcard answer."
+        },
+        "formula": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional formula expression."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["ownerId", "subjectId", "topic", "front", "back", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII school member directory records."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII containing verified email addresses."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherRole" },
+      "description": "Trusted teacher role grants managed by the school admin."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/SchoolQuestion" },
+      "description": "Shared BESTOWER PRIVATE SCHOOL CBT question bank."
+    },
+    "/assignedExams/{examId}": {
+      "schema": { "$ref": "#/entities/AssignedExam" },
+      "description": "Teacher-published CBT exams assigned to students."
+    },
+    "/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/CBTAttempt" },
+      "description": "Immutable student CBT exam submissions."
+    },
+    "/studentProgress/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProgress" },
+      "description": "Personal flashcard mastery, topic completion, and study minutes."
+    },
+    "/studentProgress/{userId}/topicNotes/{topicId}": {
+      "schema": { "$ref": "#/entities/TopicNote" },
+      "description": "Personal topic study notes owned by the student."
+    },
+    "/studentProgress/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/CustomFlashcard" },
+      "description": "Personal flashcards created by the student."
+    }
+  }
+}
